@@ -6,13 +6,14 @@ import qs.Commons as Commons
 import qs.Ui
 
 // Bar toggle for an AWS Client VPN driven by vpnctl
-// (https://github.com/dhasdiel/aws-vpn). Point AWSVPN_VPNCTL at your vpnctl
-// if it is not at ~/aws-vpn/vpnctl.
+// (https://github.com/dhasdiel/aws-vpn). Set vpnctlPath on the bar widget,
+// or AWSVPN_VPNCTL in the shell environment, if vpnctl is not at ~/aws-vpn/vpnctl.
 BarWidget {
   id: root
   moduleName: "io.github.dhasdiel.aws-vpn"
 
-  readonly property string vpnctl: Quickshell.env("AWSVPN_VPNCTL")
+  readonly property string vpnctl: setting("vpnctlPath", "")
+      || Quickshell.env("AWSVPN_VPNCTL")
       || (Quickshell.env("HOME") + "/aws-vpn/vpnctl")
   property string state: "down" // up | connecting | down
 
